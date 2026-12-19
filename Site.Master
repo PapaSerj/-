@@ -1,0 +1,72 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Prokat_Nastolnix_Game.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> | BoardGame Rental</title>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+    <link href="<%: ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
+
+    <style>
+        .header-actions { display: flex; align-items: center; gap: 15px; }
+        .user-info { color: #789477; font-weight: bold; font-size: 14px; }
+        .login-link { color: #789477; text-decoration: none; padding: 8px 16px; border-radius: 4px; transition: background 0.3s; }
+        .login-link:hover { background: #f0f0f0; }
+        .register-button { background: #789477; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; transition: background 0.3s; }
+        .register-button:hover { background: #666; }
+        .logout-button { background: #d32f2f; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; transition: background 0.3s; }
+        .logout-button:hover { background: #b71c1c; }
+        .nav-link { color: #789477; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s; }
+        .nav-link:hover { background: #f0f0f0; }
+        .admin-link { color: white; background: #ff9800; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s; font-weight: bold; }
+        .admin-link:hover { background: #e68900; }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="site-header">
+            <div class="header-container">
+                <a class="logo" runat="server" href="/">
+                    <span class="logo-icon">D</span>
+                    <span>BoardGame Rental</span>
+                </a>
+
+                <nav class="main-nav">
+                    <a runat="server" href="/">Главная</a>
+                    <a href="#catalog">Каталог</a>
+                    <a href="#about">О сервисе</a>
+                </nav>
+
+                <div class="header-actions">
+                    <% if (Session["UserId"] != null) { %>
+                        <% if (Session["Role"] != null && Session["Role"].ToString() == "admin") { %>
+                            <a class="admin-link" href="/Admin/Dashboard.aspx">Admin Panel</a>
+                        <% } %>
+                        <a class="nav-link" href="/Account.aspx">Мой кабинет</a>
+                        <a class="nav-link" href="/MyRentals.aspx">Мои аренды</a>
+                        <span class="user-info">Привет, <%= Session["FullName"] %>!</span>
+                        <a class="logout-button" href="/Logout.aspx">Выход</a>
+                    <% } else { %>
+                        <a class="login-link" href="/Login.aspx">Войти</a>
+                        <a class="register-button" href="/Register.aspx">Регистрация</a>
+                    <% } %>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <p>© <%: DateTime.Now.Year %> BoardGame Rental</p>
+                <p>Настольные игры для приятных встреч</p>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>
